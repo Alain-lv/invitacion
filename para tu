@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>¿Quieres salir conmigo?</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: #ffe6f2;
+      font-family: 'Arial', sans-serif;
+    }
+
+    #container {
+      text-align: center;
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(255, 105, 180, 0.4);
+      max-width: 90%;
+    }
+
+    h1 {
+      color: #ee69ff;
+      font-size: 28px;
+      margin-bottom: 25px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 18px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    #si {
+      background: #ee69ff;
+      color: white;
+    }
+
+    #no {
+      background: #ccc;
+      color: #333;
+    }
+
+    #si:hover {
+      transform: scale(1.1);
+    }
+
+    #mensaje {
+      display: none;
+      font-size: 24px;
+      color: #ff69b4;
+      margin-top: 20px;
+      animation: heartbeat 1.2s infinite;
+    }
+
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      14% { transform: scale(1.1); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.1); }
+      70% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div id="container">
+    <h1>¿Quieres salir conmigo?</h1>
+    <div class="buttons">
+      <button id="si">Sí</button>
+      <button id="no">No</button>
+    </div>
+    <div id="mensaje">❤️ ¡Ya sabía que aceptarías, my love! xdxd</div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('no');
+    const siBtn = document.getElementById('si');
+    const container = document.getElementById('container');
+    const mensaje = document.getElementById('mensaje');
+
+    // Función para mover el botón "No" a una posición aleatoria
+    function moverNo() {
+      const maxX = window.innerWidth - noBtn.offsetWidth;
+      const maxY = window.innerHeight - noBtn.offsetHeight;
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = randomX + 'px';
+      noBtn.style.top = randomY + 'px';
+    }
+
+    // Cada vez que el mouse se acerque al botón "No", ¡se mueve!
+    noBtn.addEventListener('mouseover', moverNo);
+    noBtn.addEventListener('click', moverNo);
+
+    // Al hacer clic en "Sí"
+    siBtn.addEventListener('click', () => {
+      document.querySelector('.buttons').style.display = 'none';
+      document.querySelector('h1').style.display = 'none';
+      mensaje.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
